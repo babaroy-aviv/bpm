@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5e3a20">
+<title>מגלה BPM · שוטי הנבואה</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235e3a20'/%3E%3Cpath d='M24 10h16l10 44H14z' fill='%23e9dcc3'/%3E%3Cpath d='M32 48L42 18' stroke='%232b1a10' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='36' y='26' width='8' height='6' fill='%23c9a24a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: חם ומדויק, כמו מטרונום עץ על מדף.
+IDEA: חפץ מהארון של שוטי הנבואה: מטרונום עץ עם מספר גדול ונורה שמהבהבת בקצב.
+PICTURE: המספר הגדול של הקצב והנורה מתחתיו, ואז שלוש דרכים להגיע אליו: להקשיב, להקיש, לכוונן.
+COLOUR and TYPE: עץ אגוז כהה, שמנת ופליז. Frank Ruhl Libre לכותרות ולמספר, Heebo לטקסט.
+LAYOUT: כותרת קצרה, ואחריה לוח אחד בתוך מסגרת עץ, עמודה אחת גם במחשב וגם בטלפון.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#efe4d2,#1c120c);
+--ink:light-dark(#2b1a10,#f1e6d4);
+--mute:light-dark(#7a5f49,#b59d84);
+--wood:light-dark(#8a5a36,#5a3820);
+--woodL:light-dark(#a8724a,#734a2c);
+--woodD:light-dark(#5e3a20,#3a2414);
+--back:light-dark(#d9c6aa,#2a1b12);
+--brass:#c9a24a;--red:#c8371e;--card:light-dark(#fbf5ea,#2f2017)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,14px) 40px;max-width:640px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:900 clamp(34px,7vw,48px)/1.05 "Frank Ruhl Libre",serif;margin:0}
+.back{color:var(--mute);font-size:15px;text-decoration:none;border-bottom:1px solid var(--brass);padding:10px 0}
+.back:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.sub{color:var(--mute);margin:4px 0 0}
+.cab{margin-top:20px;background:var(--back);border:12px solid var(--wood);border-radius:6px;
+box-shadow:inset 0 0 0 2px var(--woodD),inset 0 18px 30px rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.25)}
+.panel{background:var(--card);margin:16px;border:1px solid var(--brass);border-radius:8px;padding:18px clamp(12px,4vw,24px) 22px}
+.ledge{height:16px;background:linear-gradient(var(--woodL),var(--wood) 40%,var(--woodD));box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.big{font:900 clamp(84px,24vw,128px)/1 "Frank Ruhl Libre",serif;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0 0;direction:ltr}
+.unit{text-align:center;color:var(--mute);margin:4px 0 0;min-height:1.6em}
+.lamp{width:22px;height:22px;border-radius:50%;background:var(--back);margin:12px auto 0;border:1px solid var(--brass);transition:background .06s}
+.lamp.on{background:var(--brass)}.lamp.acc{background:var(--red)}
+.btn{min-height:48px;min-width:48px;border-radius:8px;border:1px solid var(--brass);background:transparent;color:var(--ink);
+font:500 16px Heebo,sans-serif;cursor:pointer;padding:0 14px;touch-action:manipulation}
+.btn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--brass);color:#2b1a10}
+.main{width:100%;margin-top:16px;background:var(--wood);color:#f6ecdc;border-color:var(--woodD);font-weight:700;font-size:18px;min-height:56px}
+.main[aria-pressed=true]{background:var(--woodD);color:#f6ecdc;border-color:var(--brass);box-shadow:inset 0 0 0 2px var(--brass)}
+.tap{width:100%;min-height:96px;margin-top:10px;font:700 26px "Frank Ruhl Libre",serif;background:var(--back);border-width:2px}
+.tap:active{background:var(--brass)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row .btn{flex:1 1 0}
+h2{font:700 19px/1.2 "Frank Ruhl Libre",serif;margin:24px 0 4px}
+.msg{margin:10px 0 0;font-size:15px;color:var(--mute);min-height:1.5em}
+.msg.err{color:light-dark(#9a2f1c,#f0a48f);background:light-dark(#f6e2d8,#3a1e16);border-radius:6px;padding:10px 12px}
+.meter{height:8px;border-radius:4px;background:var(--back);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--brass);transition:width .2s}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+@media(max-width:420px){.cab{border-width:8px}.panel{margin:10px}}
+@media(prefers-reduced-motion:reduce){.lamp,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <h1>מגלה BPM</h1>
+    <a class="back" href="https://claude.ai/artifact/LCUxb6U7N27EcnonEEEBk7">חזרה לארון</a>
+  </div>
+  <p class="sub">מקשיבים לשיר, מקישים בקצב או מכוונים ידנית, ומנגנים עם המטרונום.</p>
+
+  <div class="cab">
+    <div class="panel">
+      <p class="big" id="val" aria-live="polite">—</p>
+      <p class="unit" id="info">BPM</p>
+      <div class="lamp" id="lamp" aria-hidden="true"></div>
+
+      <h2>להקשיב לשיר</h2>
+      <button class="btn main" id="listen" type="button" aria-pressed="false">הקשב וזהה קצב</button>
+      <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+      <p class="msg" id="msg" role="status">המיקרופון נפתח רק אחרי לחיצה, ונסגר כשעוצרים או יוצאים מהדף.</p>
+
+      <h2>להקיש בקצב</h2>
+      <button class="btn tap" id="tap" type="button">הקשה</button>
+      <p class="hint">מקישים לפחות ארבע פעמים. במחשב אפשר להקיש גם במקש הרווח.</p>
+
+      <h2>מטרונום</h2>
+      <div class="row">
+        <button class="btn" type="button" data-d="-5" dir="ltr">−5</button>
+        <button class="btn" type="button" data-d="-1" dir="ltr">−1</button>
+        <button class="btn" type="button" data-d="1" dir="ltr">+1</button>
+        <button class="btn" type="button" data-d="5" dir="ltr">+5</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="play" type="button" aria-pressed="false">הפעל מטרונום</button>
+        <button class="btn" id="reset" type="button">איפוס</button>
+      </div>
+      <p class="hint">המטרונום מדגיש באדום את הפעמה הראשונה מכל ארבע.</p>
+    </div>
+    <div class="ledge"></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const val=$('#val'),info=$('#info'),lamp=$('#lamp'),msg=$('#msg'),listenBtn=$('#listen'),fill=$('#fill'),playBtn=$('#play');
+let ac=null,bpm=0,taps=[],metro=null;
+let stream=null,an=null,spec=null,prev=null,timer=0,env=[],times=[],lastShown=0;
+const WINDOW_S=10,MIN_S=5;
+
+function getAC(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac;}
+function say(t,isErr){msg.textContent=t;msg.classList.toggle('err',!!isErr);}
+function tempoName(v){return v<60?'Largo':v<76?'Adagio':v<108?'Andante':v<120?'Moderato':v<168?'Allegro':'Presto';}
+function setBpm(v,label){
+  bpm=Math.max(30,Math.min(300,Math.round(v)));
+  val.textContent=bpm;info.textContent=label||('BPM · '+tempoName(bpm));
+  if(metro)metro.interval=60/bpm;
+  try{localStorage.setItem('bpm:last',String(bpm));}catch(e){}
+}
+function flash(acc){lamp.classList.add(acc?'acc':'on');setTimeout(()=>lamp.classList.remove('on','acc'),90);}
+
+/* tap tempo */
+function tap(){
+  const t=performance.now();
+  if(taps.length&&t-taps[taps.length-1]>2000)taps=[];
+  taps.push(t);if(taps.length>8)taps.shift();flash(false);
+  if(taps.length<2){info.textContent='עוד הקשה…';return;}
+  let sum=0;for(let i=1;i<taps.length;i++)sum+=taps[i]-taps[i-1];
+  setBpm(60000/(sum/(taps.length-1)),'BPM · '+tempoName(Math.round(60000/(sum/(taps.length-1))))+' · לפי '+(taps.length-1)+' מרווחים');
+}
+$('#tap').addEventListener('click',tap);
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&!(e.target.closest&&e.target.closest('button,a'))){e.preventDefault();tap();}
+});
+
+/* manual + metronome */
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>setBpm((bpm||100)+(+b.dataset.d))));
+function tick(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc?1500:1000;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.06);}
+function startMetro(){
+  if(stream)stopListen(true);
+  if(!bpm)setBpm(100);
+  const c=getAC();metro={next:c.currentTime+0.06,beat:0,interval:60/bpm};
+  metro.timer=setInterval(()=>{
+    while(metro&&metro.next<c.currentTime+0.12){
+      const acc=metro.beat%4===0;tick(metro.next,acc);
+      setTimeout(()=>flash(acc),Math.max(0,(metro.next-c.currentTime)*1000));
+      metro.next+=metro.interval;metro.beat++;
+    }
+  },25);
+  playBtn.textContent='עצור מטרונום';playBtn.setAttribute('aria-pressed','true');
+}
+function stopMetro(){if(metro){clearInterval(metro.timer);metro=null;}playBtn.textContent='הפעל מטרונום';playBtn.setAttribute('aria-pressed','false');}
+playBtn.addEventListener('click',()=>{if(metro)stopMetro();else startMetro();});
+$('#reset').addEventListener('click',()=>{taps=[];stopMetro();if(stream)stopListen(true);bpm=0;val.textContent='—';info.textContent='BPM';fill.style.width='0';say('אופס. אפשר להתחיל מחדש.');});
+
+/* listening: spectral-flux onset envelope + autocorrelation */
+function micError(err){
+  const n=err&&err.name||'';
+  if(!window.isSecureContext)return 'הדף חייב להיפתח בכתובת https כדי להשתמש במיקרופון.';
+  if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')
+    return 'ההרשאה למיקרופון נדחתה. כדי לאפשר: לוחצים על הסמל שליד הכתובת בשורת הכתובת, נכנסים ל"הרשאות" או "הגדרות אתר", מעבירים את המיקרופון ל"אפשר" ומרעננים את הדף. באנדרואיד צריך לוודא גם שלדפדפן Chrome יש הרשאת מיקרופון בהגדרות הטלפון. בינתיים אפשר להקיש בקצב.';
+  if(n==='NotFoundError'||n==='DevicesNotFoundError')return 'לא נמצא מיקרופון במכשיר. אפשר להקיש בקצב.';
+  if(n==='NotReadableError'||n==='TrackStartError')return 'המיקרופון תפוס כרגע על ידי אפליקציה אחרת. סוגרים אותה ומנסים שוב.';
+  return 'לא הצלחתי לפתוח את המיקרופון. אפשר לנסות שוב, או להקיש בקצב.';
+}
+async function startListen(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(micError(null),true);return;}
+  stopMetro();
+  say('מבקש הרשאה למיקרופון…');listenBtn.disabled=true;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+  catch(err){stream=null;listenBtn.disabled=false;say(micError(err),true);return;}
+  listenBtn.disabled=false;
+  const c=getAC();const src=c.createMediaStreamSource(stream);
+  an=c.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=0;src.connect(an);
+  spec=new Float32Array(an.frequencyBinCount);prev=null;env=[];times=[];lastShown=0;
+  listenBtn.textContent='עצור האזנה';listenBtn.setAttribute('aria-pressed','true');
+  say('מקשיב. קרב את הטלפון או המחשב לרמקול. אחרי כחמש שניות יופיע קצב.');
+  timer=setInterval(sample,10);
+}
+function stopListen(quiet){
+  clearInterval(timer);timer=0;
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  an=null;fill.style.width='0';
+  listenBtn.textContent='הקשב וזהה קצב';listenBtn.setAttribute('aria-pressed','false');
+  if(!quiet)say(bpm?'האזנה נעצרה. הקצב האחרון נשאר על המסך.':'האזנה נעצרה.');
+}
+listenBtn.addEventListener('click',()=>{if(stream)stopListen();else startListen();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stopListen();});
+
+function sample(){
+  if(!an)return;
+  an.getFloatFrequencyData(spec);
+  const top=Math.min(spec.length,Math.round(6000/(ac.sampleRate/an.fftSize)));
+  let flux=0;
+  if(prev){for(let i=1;i<top;i++){const m=Math.pow(10,spec[i]/20),p=prev[i];if(m>p)flux+=m-p;}}
+  if(!prev)prev=new Float32Array(spec.length);
+  for(let i=0;i<top;i++)prev[i]=Math.pow(10,spec[i]/20);
+  const now=performance.now();
+  env.push(flux);times.push(now);
+  while(times.length&&now-times[0]>WINDOW_S*1000){times.shift();env.shift();}
+  const span=(now-times[0])/1000;
+  fill.style.width=Math.min(100,span/MIN_S*100)+'%';
+  if(span>=MIN_S&&now-lastShown>1000){lastShown=now;estimate();}
+}
+function estimate(){
+  const n=env.length;if(n<100)return;
+  const dt=(times[n-1]-times[0])/1000/(n-1);
+  // normalize: subtract local mean, keep positive part
+  const e=new Float32Array(n);let mean=0;for(let i=0;i<n;i++)mean+=env[i];mean/=n;
+  let energy=0;for(let i=0;i<n;i++){e[i]=Math.max(0,env[i]-mean);energy+=e[i]*e[i];}
+  if(energy<=1e-12){say('שקט מדי. הגבר את המוזיקה או קרב את המיקרופון לרמקול.');return;}
+  const lagMin=Math.max(2,Math.floor(60/200/dt)),lagMax=Math.min(n-2,Math.ceil(60/50/dt));
+  const r=new Float32Array(lagMax+2);
+  for(let L=lagMin-1;L<=lagMax+1;L++){let s=0;for(let i=0;i+L<n;i++)s+=e[i]*e[i+L];r[L]=s/(n-L);}
+  let best=-1,bv=-1;
+  for(let L=lagMin;L<=lagMax;L++){
+    const b=60/(L*dt);
+    const w=Math.exp(-0.5*Math.pow(Math.log2(b/120)/1.2,2)); // prefer the usual 70-180 range
+    const v=r[L]*w;
+    if(v>bv&&r[L]>=r[L-1]&&r[L]>=r[L+1]){bv=v;best=L;}
+  }
+  if(best<0)return;
+  const y1=r[best-1],y2=r[best],y3=r[best+1],den=y1-2*y2+y3;
+  const lag=best+(den?0.5*(y1-y3)/den:0);
+  const found=60/(lag*dt);
+  const conf=r[best]/(r[0]||(energy/n));
+  setBpm(found,'BPM · '+tempoName(Math.round(found))+(conf>0.35?' · יציב':' · משוער, ממשיך להקשיב'));
+  flash(false);
+}
+
+try{const s=+localStorage.getItem('bpm:last');if(s>=30&&s<=300){bpm=s;val.textContent=s;info.textContent='BPM · '+tempoName(s)+' · הקצב האחרון';}}catch(e){}
+}
+</script>
+</body>
+</html>
